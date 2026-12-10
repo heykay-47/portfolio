@@ -1,21 +1,29 @@
 import { Icons } from "@/components/icons";
-import { ArrowUpRight, CreditCard, Download, FileText, HomeIcon, NotebookIcon } from "lucide-react";
+import { ArrowUpRight, CreditCard, Database, Download, FileText, HomeIcon, Network, NotebookIcon } from "lucide-react";
 import { makeSimpleIcon } from "@/components/ui/simple-icon";
 import type { ReactNode } from "react";
 import {
+  siCplusplus,
   siCss,
   siDocker,
   siExpress,
   siFastapi,
   siFfmpeg,
   siGit,
+  siGithubactions,
   siGoogleclassroom,
+  siGooglecloud,
   siGoogledrive,
+  siGooglegemini,
+  siHono,
   siHtml5,
   siJavascript,
+  siJetpackcompose,
   siJsonwebtokens,
+  siKotlin,
   siLinux,
   siMongodb,
+  siMysql,
   siNextdotjs,
   siNodedotjs,
   siPostgresql,
@@ -24,8 +32,17 @@ import {
   siSqlite,
   siTailwindcss,
   siTypescript,
+  siVercel,
   siWhatsapp,
 } from "simple-icons";
+
+type OpenSourceContribution = {
+  project: string;
+  repoUrl: string;
+  stars?: string;
+  summary: string;
+  pr: { number: number; url: string };
+};
 
 type HackathonLink = {
   title: string;
@@ -56,6 +73,15 @@ const skillIcons = {
   docker: makeSimpleIcon(siDocker),
   git: makeSimpleIcon(siGit),
   linux: makeSimpleIcon(siLinux),
+  cplusplus: makeSimpleIcon(siCplusplus),
+  kotlin: makeSimpleIcon(siKotlin),
+  compose: makeSimpleIcon(siJetpackcompose),
+  hono: makeSimpleIcon(siHono),
+  mysql: makeSimpleIcon(siMysql),
+  githubActions: makeSimpleIcon(siGithubactions),
+  googleCloud: makeSimpleIcon(siGooglecloud),
+  gemini: makeSimpleIcon(siGooglegemini),
+  vercel: makeSimpleIcon(siVercel),
 };
 
 export const DATA = {
@@ -97,6 +123,17 @@ export const DATA = {
     { name: "JavaScript", icon: skillIcons.javascript },
     { name: "Git", icon: skillIcons.git },
     { name: "Linux/Unix", icon: skillIcons.linux },
+    { name: "C++", icon: skillIcons.cplusplus },
+    { name: "Kotlin", icon: skillIcons.kotlin },
+    { name: "SQL", icon: Database },
+    { name: "Jetpack Compose", icon: skillIcons.compose },
+    { name: "Hono", icon: skillIcons.hono },
+    { name: "REST APIs", icon: Network },
+    { name: "MySQL", icon: skillIcons.mysql },
+    { name: "GitHub Actions", icon: skillIcons.githubActions },
+    { name: "Google Cloud Platform", icon: skillIcons.googleCloud },
+    { name: "Gemini API", icon: skillIcons.gemini },
+    { name: "Vercel", icon: skillIcons.vercel },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -127,11 +164,40 @@ export const DATA = {
   },
   work: [
     {
+      company: "Mystri AI",
+      href: "",
+      badges: [],
+      location: "Coimbatore",
+      title: "Software Engineering Intern",
+      logoUrl: "/logos/mystri.jpg",
+      start: "Oct 2026",
+      end: "Nov 2026",
+      description: (
+        <ul className="list-disc space-y-1 pl-4">
+          <li>
+            Closed cross-tenant authorization gaps in 16 Next.js server actions
+            across client records, document intake and bill review by enforcing
+            firm-scoped Prisma queries and adding HTTP regression tests to CI.
+          </li>
+          <li>
+            Prevented premature escalation in a 3-stage WhatsApp reminder
+            workflow by gating state transitions on signed delivery or read
+            receipts.
+          </li>
+          <li>
+            Built Mystri Audit’s public Next.js homepage, replacing a sign-in
+            redirect with interactive previews of 3 accounting workflows and a
+            rate-limited access request form.
+          </li>
+        </ul>
+      ),
+    },
+    {
       company: "Archimedis Digital",
       href: "",
       badges: [],
       location: "Chennai",
-      title: "Full Stack Intern",
+      title: "Full Stack Development Intern",
       logoUrl:
         "https://media.licdn.com/dms/image/v2/D560BAQHVaEpS6X7g-A/company-logo_200_200/B56ZjSYaHmIAAM-/0/1755876271029/archimedis_digital_logo?e=2147483647&v=beta&t=iiVNxr5NpRacZDa4JRntkF916vs1HLVx8Wc-yTF_qoA",
       start: "June 2026",
@@ -139,15 +205,14 @@ export const DATA = {
       description: (
         <ul className="list-disc space-y-1 pl-4">
           <li>
-            Improved performance on a client-facing React website by applying
-            component optimization, lazy loading, code splitting, and asset
-            compression, reducing unnecessary frontend load and improving
-            overall page responsiveness.
+            Improved the performance of a client-facing React application
+            through lazy loading, code splitting, component optimization and
+            asset compression.
           </li>
           <li>
-            Improved backend performance and reliability for a client’s website
-            by optimizing MongoDB queries, restructuring Node.js &amp; Express
-            REST APIs, and strengthening data retrieval and error-handling flows.
+            Refactored Node.js and Express REST API endpoints, optimized MongoDB
+            queries and strengthened error handling to improve backend
+            reliability.
           </li>
         </ul>
       ),
@@ -162,7 +227,7 @@ export const DATA = {
       start: "Jan. 2024",
       end: "Present",
       description:
-        "Helped 60+ junior developers learn Git and web development, supported university tech communities, and contributed to organizing technical summits with strong participant retention.",
+        "Led technical workshops across 5+ summits, mentored 60+ student developers in Git, GitHub and web development, and trained students in Google Cloud Platform through Google Cloud Study Jams.",
     },
   ],
   education: [
@@ -183,7 +248,7 @@ export const DATA = {
       dates: "Oppo/Oneplus Snap Key Remapper",
       active: true,
       description:
-        "Built a native Android app that lets you remap the Snap Key on supported Oppo and OnePlus phones to launch apps, control music, toggle the flashlight, and navigate your phone.",
+        "Built a native Android app that lets you remap the Snap Key on supported Oppo and OnePlus phones to launch apps, control music, toggle the flashlight, and navigate your phone. Released open source with 1,600+ downloads on GitHub.",
       technologies: ["Kotlin", "Jetpack Compose", "Material 3", "Shizuku"],
       links: [
         {
@@ -198,6 +263,29 @@ export const DATA = {
         },
       ],
       image: "/projects/snapkey-map.webp",
+      video: "",
+    },
+    {
+      title: "Framewise",
+      href: "https://framewise-triage.vercel.app/",
+      dates: "AI-Powered Feedback Triage",
+      active: true,
+      description:
+        "Built a multimodal AI workflow that turns client screen recordings into GitHub issues by extracting timestamped feedback, flagging duplicate findings and attaching visual evidence. Structured output validation, human approval and duplicate-safe issue creation cut active human handling time by 78% on a synthetic acceptance recording.",
+      technologies: ["Python", "FastAPI", "Gemini", "FFmpeg", "Docker"],
+      links: [
+        {
+          type: "Live",
+          href: "https://framewise-triage.vercel.app/",
+          icon: <ArrowUpRight className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/heykay-47/framewise",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/projects/framewise.webp",
       video: "",
     },
     {
@@ -363,7 +451,7 @@ export const DATA = {
       title: "TCS × Amazon AI Hackathon 2026",
       dates: "2026",
       location: "AI Hackathon",
-      description: "Finalist",
+      description: "Top 5",
       details:
         "The team shipped an unnamed AI product. I built the frontend and backend and integrated Amazon Bedrock.",
       image: "/logos/tcsxamz_hackathon.png",
@@ -373,9 +461,48 @@ export const DATA = {
       title: "STEAM Hackathon 2025",
       dates: "2025",
       location: "Hackathon",
-      description: "Finalist",
+      description: "Top 5",
       image: "/logos/r3d4ct_steam.png",
       links: [] as HackathonLink[],
     },
   ],
+  openSource: [
+    {
+      project: "Canta",
+      repoUrl: "https://github.com/samolego/Canta",
+      stars: "8K",
+      summary:
+        "Fixed incorrect uninstall-success reporting by verifying package state after success or timeout, surfacing partial failures across Android and ADB workflows, and adding regression tests.",
+      pr: { number: 408, url: "https://github.com/samolego/Canta/pull/408" },
+    },
+    {
+      project: "Essentials",
+      repoUrl: "https://github.com/sameerasw/essentials",
+      stars: "4.1K",
+      summary:
+        "Fixed an Android status-bar regression that cleared other apps’ flags on unlock, and verified the fix using Shizuku on Android 15.",
+      pr: { number: 1960, url: "https://github.com/sameerasw/essentials/pull/1960" },
+    },
+    {
+      project: "Contour",
+      repoUrl: "https://github.com/Chronosauros/contour",
+      summary:
+        "Reduced a synthetic 1,600-profile JSON backup from 9.3 MB to 3.1 MB (67%) to meet restore-size limits, preserving all profiles and testing byte-limit boundaries.",
+      pr: { number: 9, url: "https://github.com/Chronosauros/contour/pull/9" },
+    },
+    {
+      project: "BudBuddy",
+      repoUrl: "https://github.com/BenEgeDeniz/BudBuddy",
+      summary:
+        "Fixed Galaxy Buds adaptive-mode cycling and validated the fix with 7 regression tests.",
+      pr: { number: 40, url: "https://github.com/BenEgeDeniz/BudBuddy/pull/40" },
+    },
+    {
+      project: "Recall",
+      repoUrl: "https://github.com/Vinit1936/recall",
+      summary:
+        "Implemented persistent light and dark themes with pre-paint initialization and hydration regression tests.",
+      pr: { number: 14, url: "https://github.com/Vinit1936/recall/pull/14" },
+    },
+  ] satisfies OpenSourceContribution[],
 } as const;

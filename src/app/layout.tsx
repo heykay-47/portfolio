@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
+    default: "Krithik's portfolio",
+    template: "%s | Krithik's portfolio",
   },
   description: DATA.description,
   openGraph: {

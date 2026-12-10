@@ -32,7 +32,8 @@ test("attributes the three CTF placements to two-person teams", () => {
 
 test("describes the unnamed TCS × Amazon team project and the owner's contribution", () => {
   assert.match(hackathons, /title: "TCS × Amazon AI Hackathon 2026"/);
-  assert.match(hackathons, /description: "Finalist"/);
+  assert.match(hackathons, /description: "Top 5"/);
+  assert.doesNotMatch(hackathons, /Finalist/);
   assert.match(hackathons, /The team shipped an unnamed AI product/);
   assert.match(hackathons, /I built the frontend and backend and integrated Amazon Bedrock/);
   assert.doesNotMatch(projects, /unnamed AI product|Amazon Bedrock/);

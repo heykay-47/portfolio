@@ -18,9 +18,11 @@ test("skills reflect the featured project stacks", () => {
     "Next.js", "TypeScript", "React.js", "Node.js", "Express.js",
     "PostgreSQL", "MongoDB", "Docker", "Dodo Payments", "Tailwind CSS",
     "Python", "FastAPI", "SQLite", "FFmpeg", "Google Classroom API",
-    "Google Drive API", "Gotenberg",
+    "Google Drive API", "Gotenberg", "C\\+\\+", "Kotlin", "SQL",
+    "Jetpack Compose", "Hono", "REST APIs", "MySQL", "GitHub Actions",
+    "Google Cloud Platform", "Gemini API", "Vercel",
   ]) {
     assert.match(skills, new RegExp(`name: "${name.replaceAll(".", "\\.")}"`));
   }
-  assert.doesNotMatch(skills, /LangChain|Supabase|Google Cloud Platform/);
+  assert.doesNotMatch(skills, /LangChain|Supabase/);
 });

@@ -30,6 +30,7 @@ test("orders the homepage sections around project evidence", () => {
   const sectionStarts = [
     '<section id="hero"',
     '<section id="about"',
+    "<OpenSourceSection",
     "<ProjectsSection",
     '<section id="work"',
     '<section id="education"',
