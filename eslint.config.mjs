@@ -6,6 +6,7 @@ const eslintConfig = defineConfig([
     // Override default ignores of eslint-config-next.
     globalIgnores([
         '.content-collections/**',
+        '.cloudflare/**',
         // Default ignores of eslint-config-next:
         '.next/**',
         'out/**',

@@ -1,13 +1,13 @@
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fheykay-47%2Fportfolio)
+# Portfolio
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed as a static site on Cloudflare Workers.
 
 # Features
 
 - Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
 - Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
 - Responsive for different devices
-- Optimized for Next.js and Vercel
+- Static export served from Cloudflare Workers Static Assets (free tier)
 
 ## Motion accessibility
 
@@ -40,6 +40,18 @@ Decorative animations remain enabled when a device requests reduced motion. The 
    ```
 
 5. Open the [Config file](./src/data/resume.tsx) and make changes
+
+# Deploying
+
+The site is a Next.js static export (`output: "export"`) served by an assets-only Cloudflare Worker named `portfolio`. Configuration lives in [`cloudflare.config.ts`](./cloudflare.config.ts) and response headers in [`public/_headers`](./public/_headers).
+
+```bash
+pnpm run deploy   # next build, then cf deploy ./out
+```
+
+`cf` needs Node.js 22.18 or later and a Cloudflare login (`pnpm exec cf auth login`).
+
+Outside the repository, the `krithik.dev` zone holds a proxied `www` record served by the Worker route `www.krithik.dev/*`. A zone Redirect Rule sends `krithik.dev` and plain-http requests to `https://www.krithik.dev` with a 308.
 
 # License
 

@@ -5,6 +5,7 @@ import test from "node:test";
 const resume = readFileSync(new URL("../src/data/resume.tsx", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
 const blogPage = readFileSync(new URL("../src/app/blog/page.tsx", import.meta.url), "utf8");
+const blogList = readFileSync(new URL("../src/components/blog-list.tsx", import.meta.url), "utf8");
 const articlePage = readFileSync(
   new URL("../src/app/blog/[slug]/page.tsx", import.meta.url),
   "utf8",
@@ -54,7 +55,7 @@ test("preserves the placeholder blog introduction and existing author metadata",
 });
 
 test("keeps inactive pagination readable and visibly disabled", () => {
-  assert.match(blogPage, /aria-disabled="true"/);
-  assert.match(blogPage, /bg-muted[^\n]*text-foreground/);
-  assert.doesNotMatch(blogPage, /opacity-50 cursor-not-allowed/);
+  assert.match(blogList, /aria-disabled="true"/);
+  assert.match(blogList, /bg-muted[^\n]*text-foreground/);
+  assert.doesNotMatch(blogList, /opacity-50 cursor-not-allowed/);
 });
