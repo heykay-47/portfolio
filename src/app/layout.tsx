@@ -4,21 +4,22 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import MotionAwareFlickeringGrid from "@/components/motion-aware-flickering-grid";
 import { MotionPlaybackProvider } from "@/components/motion-playback-provider";
 
-const geist = Geist({
-  subsets: ["latin"],
+// next/font/google downloads at build time, and Google sometimes answers with URLs that fail the build.
+const geist = localFont({
+  src: "./fonts/Geist-latin.woff2",
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const geistMono = localFont({
+  src: "./fonts/GeistMono-latin.woff2",
   variable: "--font-mono",
+  weight: "300 700",
 });
 
 export const metadata: Metadata = {
