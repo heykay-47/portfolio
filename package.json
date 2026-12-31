@@ -8,10 +8,11 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && eslint && node --test \"tests/*.test.mjs\"",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "deploy": "next build && cf deploy ./out"
+    "verify": "scripts/verify-commit.sh",
+    "prepare": "git config --get core.hooksPath || git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@content-collections/mdx": "^0.2.2",

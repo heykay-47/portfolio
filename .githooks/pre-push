@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+while read -r _ sha _ _; do
+  [[ $sha =~ ^0+$ ]] || scripts/verify-commit.sh "$sha" </dev/null
+done
