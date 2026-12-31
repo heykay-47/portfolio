@@ -2,4 +2,5 @@
 
 - `pnpm build` is the only check. It runs the static export, the type check, the linter and the tests.
 - `pnpm verify [commit]` runs `pnpm build` on a commit in a clean checkout. The pre-push hook runs it on the tip of each pushed branch. Do not skip it.
+- The hook runs only if the checkout you push from contains `.githooks` and `core.hooksPath` is `.githooks`. `pnpm install` sets that value unless one is already set. A pushed commit is checked by its own `pnpm build`, which in older commits runs no linter or tests.
 - Pushing to `main` deploys production. Work on a branch and open a PR. Never run `cf deploy` by hand: it ships files nobody has committed.

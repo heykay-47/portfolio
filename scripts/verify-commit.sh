@@ -9,6 +9,6 @@ mkdir -p "$HOME/.cache/portfolio-verify"
 dir=$(mktemp -d "$HOME/.cache/portfolio-verify/XXXXXX")
 trap 'git worktree remove --force "$dir" >/dev/null 2>&1 || true' EXIT
 git worktree add --quiet --detach "$dir" "$sha"
-( cd "$dir" && pnpm install --frozen-lockfile --prefer-offline >install.log 2>&1 || { tail -20 install.log; exit 1; }
-  pnpm build ) || { echo "verify: $(git log -1 --format='%h %s' "$sha") fails in a clean checkout. Commit the missing change, then push again." >&2; exit 1; }
+( cd "$dir" && log=$(pnpm install --frozen-lockfile --prefer-offline 2>&1) || { tail -20 <<<"$log"; exit 1; }
+  pnpm build ) || { echo "verify: $(git log -1 --format='%h %s' "$sha") did not pass in a clean checkout." >&2; exit 1; }
 echo "verify: $(git log -1 --format=%h "$sha") passes in a clean checkout."

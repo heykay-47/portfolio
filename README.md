@@ -47,7 +47,7 @@ The site is a Next.js static export (`output: "export"`) served by an assets-onl
 
 Pushing to `main` deploys production: Cloudflare Workers Builds runs `pnpm build`, then `cf deploy ./out`. Do not run `cf deploy` by hand, because it ships files that nobody has committed.
 
-`pnpm build` exports the site, checks types, runs the linter and then runs the tests. `pnpm verify [commit]` runs the same build on a commit in a clean checkout. `pnpm install` sets up a pre-push hook that does this for the tip of each pushed branch.
+`pnpm build` exports the site, checks types, runs the linter and then runs the tests. `pnpm verify [commit]` runs the same build on a commit in a clean checkout. `pnpm install` sets up a pre-push hook that does this for the tip of each pushed branch, unless `core.hooksPath` is already set. The hook does not run from a checkout that predates it.
 
 Outside the repository, the `krithik.dev` zone holds a proxied `www` record served by the Worker route `www.krithik.dev/*`. A zone Redirect Rule sends `krithik.dev` and plain-http requests to `https://www.krithik.dev` with a 308.
 
