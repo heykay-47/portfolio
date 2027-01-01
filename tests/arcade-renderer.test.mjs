@@ -1,13 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { stripTypeScriptTypes } from "node:module";
 import { test } from "node:test";
-import { bossFanVectors, createGame } from "../src/components/arcade/arcade-engine.ts";
+import "./support/load-src.mjs";
 
-const engineUrl = new URL("../src/components/arcade/arcade-engine.ts", import.meta.url).href;
-const rendererSource = readFileSync(new URL("../src/components/arcade/arcade-renderer.ts", import.meta.url), "utf8")
-  .replace('"./arcade-engine"', JSON.stringify(engineUrl));
-const { drawGame } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(rendererSource)).toString("base64")}`);
+const { bossFanVectors, createGame } = await import("@/components/arcade/arcade-engine");
+const { drawGame } = await import("@/components/arcade/arcade-renderer");
 
 test("the boss escape label stays clear of angled danger lanes, including near the mobile top edge", () => {
   let labelsShown = 0;

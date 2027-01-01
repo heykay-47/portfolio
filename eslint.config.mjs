@@ -3,6 +3,16 @@ import nextVitals from 'eslint-config-next/core-web-vitals'
 
 const eslintConfig = defineConfig([
     ...nextVitals,
+    {
+        files: ['tests/**/*.mjs'],
+        ignores: ['tests/support/load-src.mjs'],
+        rules: {
+            'no-restricted-syntax': ['error', {
+                selector: ':not(ImportDeclaration, ImportExpression) > Literal[value=/\\bsrc\\b/], TemplateElement[value.raw=/\\bsrc\\b/]',
+                message: 'Do not read source files. Test the built pages in out/ (see tests/site.test.mjs), or import the module and call it.',
+            }],
+        },
+    },
     // Override default ignores of eslint-config-next.
     globalIgnores([
         '.content-collections/**',
