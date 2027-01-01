@@ -34,7 +34,7 @@ export default function Page() {
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 2}>
                 <p className="text-base text-muted-foreground">
-                  I ship products and features fast, and make sure they work end to end
+                  {DATA.description}
                 </p>
               </BlurFade>
               <BlurFade delay={BLUR_FADE_DELAY * 3}>

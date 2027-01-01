@@ -84,12 +84,12 @@ const skillIcons = {
   vercel: makeSimpleIcon(siVercel),
 };
 
+const email = "j.krithik8@gmail.com";
+
 export const DATA = {
   name: "Krithik Jagajeevan",
   initials: "",
   url: "https://www.krithik.dev/",
-  location: "Tamil Nadu, India",
-  locationLink: "https://www.google.com/maps/place/Tamil+Nadu,+India",
   description: "I ship products and features fast, and make sure they work end to end",
   summary:
     "I'm Krithik, final year CSE undergrad who loves building things that work, fixing things that don't, and learning something new along the way. Most of my time goes into coding, exploring tech, participating in hackathons and CTFs, and working on projects that start with “this should be simple” and turn them into something genuinely fun.",
@@ -140,7 +140,7 @@ export const DATA = {
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "j.krithik8@gmail.com",
+    email,
     social: {
       GitHub: {
         name: "GitHub",
@@ -155,8 +155,7 @@ export const DATA = {
         navbar: true,
       },
       email: {
-        name: "Send Email",
-        url: "mailto:j.krithik8@gmail.com",
+        url: `mailto:${email}`,
         icon: Icons.email,
         navbar: false,
       },
