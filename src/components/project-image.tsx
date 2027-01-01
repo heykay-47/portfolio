@@ -13,6 +13,7 @@ export default function ProjectImage({ src, alt }: { src: string; alt: string })
   return (
     <img
       src={src}
+      loading="lazy"
       alt={alt}
       className="w-full h-48 object-cover"
       onError={() => setImageError(true)}
