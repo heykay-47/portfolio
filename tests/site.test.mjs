@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { isValidElement } from "react";
+import { createElement, isValidElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Markdown from "react-markdown";
 import "./support/load-src.mjs";
 
 const { DATA } = await import("@/data/resume");
@@ -19,15 +21,14 @@ const decode = (html) =>
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&");
-const normalize = (html) => decode(html).replace(/\s+/g, " ").trim();
+const collapse = (text) => text.replace(/\s+/g, " ").trim();
+const normalize = (html) => collapse(decode(html));
 const textOf = (html) => normalize(html.replace(TAG, " "));
 
 function loadPage(path) {
-  const raw = readFileSync(join(OUT, `${path}.html`), "utf8");
-  const html = raw.replace(NOT_RENDERED, "");
+  const html = readFileSync(join(OUT, `${path}.html`), "utf8").replace(NOT_RENDERED, "");
   return {
     url: ORIGIN + (path === "/index" ? "" : path),
-    raw,
     html,
     body: html.slice(html.indexOf("<body")),
   };
@@ -102,7 +103,7 @@ test("links and buttons have an accessible name", () => {
 
 function* textsIn(value, path) {
   if (typeof value === "string" || typeof value === "number") {
-    yield [path, normalize(String(value))];
+    yield [path, String(value)];
   } else if (isValidElement(value)) {
     yield* textsIn(value.props.children, path);
   } else if (value && typeof value === "object") {
@@ -112,7 +113,8 @@ function* textsIn(value, path) {
   }
 }
 
-function shows(html, text) {
+function shows(html, expected) {
+  const text = collapse(expected);
   const attributes = [...html.matchAll(/ (?:href|src|aria-label)="([^"]*)"/g)].map(([, value]) => normalize(value));
   return (
     textOf(html).includes(text) ||
@@ -121,20 +123,33 @@ function shows(html, text) {
   );
 }
 
+function showsMarkdown(html, markdown) {
+  const rendered = renderToStaticMarkup(createElement(Markdown, null, markdown));
+  const urls = [...rendered.matchAll(/ (?:href|src)="([^"]*)"/g)].map(([, url]) => decode(url));
+  return [decode(rendered.replace(TAG, "")), ...urls].every((text) => shows(html, text));
+}
+
 test("every DATA field is on the homepage, in its own section if it has one", () => {
-  // Radix leaves closed accordion panels out of the HTML, so their text is only in the page's script data.
+  // Radix leaves closed accordion panels out of the HTML, so their text is only in the page's React data.
+  // React writes short strings there as JSON and long ones as they are.
   const closedPanel = /^DATA\.work\.\d+\.description/;
-  const scriptData = normalize(home.raw.replaceAll('\\"', '"'));
+  const reactData = readFileSync(join(OUT, "index.txt"), "utf8");
+  const inReactData = (text) => [text, JSON.stringify(text).slice(1, -1)].some((form) => reactData.includes(form));
+  const markdown = /^DATA\.(summary|projects\.\d+\.description)$/;
   const { url, name, ...content } = DATA;
   assert.equal(url, `${ORIGIN}/`);
-  assert.ok(homeSections.get("hero").includes(` alt="${name}"`), `DATA.name: no image is labelled ${name}`);
+  assert.ok(decode(homeSections.get("hero")).includes(` alt="${name}"`), `DATA.name: no image is labelled ${name}`);
 
   const missing = [];
   for (const [key, value] of Object.entries(content)) {
     const sectionId = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
     const html = homeSections.get(sectionId) ?? home.body;
     for (const [path, text] of textsIn(value, `DATA.${key}`)) {
-      const found = closedPanel.test(path) ? scriptData.includes(text) : shows(html, text);
+      const found = closedPanel.test(path)
+        ? inReactData(text)
+        : markdown.test(path)
+          ? showsMarkdown(html, text)
+          : shows(html, text);
       if (!found) missing.push(`${path}: ${JSON.stringify(text)}`);
     }
   }
