@@ -235,7 +235,7 @@ export const DATA = {
       href: "https://www.sastra.edu/",
       degree:
         "B.Tech, Computer Science & Engineering - Cybersecurity and Blockchain Technology",
-      logoUrl: "/logos/sastra.png",
+      logoUrl: "/logos/sastra.webp",
       start: "Aug 2023",
       end: "May 2027",
     },
@@ -302,7 +302,7 @@ export const DATA = {
           icon: <ArrowUpRight className="size-3" />,
         },
       ],
-      image: "/projects/llmbid_headerPage.png",
+      image: "/projects/llmbid_headerPage.webp",
       video: "",
     },
     {
@@ -331,7 +331,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/projects/vouchit_headerPage.png",
+      image: "/projects/vouchit_headerPage.webp",
       video: "",
     },
     {
@@ -361,7 +361,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/projects/apartcheck_headerPage.png",
+      image: "/projects/apartcheck_headerPage.webp",
       video: "",
     },
     {
@@ -387,7 +387,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/projects/wpdbot_dashboard.png",
+      image: "/projects/wpdbot_dashboard.webp",
       video: "",
     },
     {
@@ -417,7 +417,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "/projects/classroom_dashboard.png",
+      image: "/projects/classroom_dashboard.webp",
       video: "",
     },
   ],
@@ -435,7 +435,7 @@ export const DATA = {
       dates: "2025",
       location: "Capture The Flag",
       description: "Top 5 · two-person team",
-      image: "/logos/hackquest.png",
+      image: "/logos/hackquest.webp",
       links: [] as HackathonLink[],
     },
     {
@@ -443,7 +443,7 @@ export const DATA = {
       dates: "2026",
       location: "Capture The Flag",
       description: "Top 10 · two-person team",
-      image: "/logos/breachpoint.png",
+      image: "/logos/breachpoint.webp",
       links: [] as HackathonLink[],
     },
     {
@@ -453,7 +453,7 @@ export const DATA = {
       description: "Top 5",
       details:
         "The team shipped an unnamed AI product. I built the frontend and backend and integrated Amazon Bedrock.",
-      image: "/logos/tcsxamz_hackathon.png",
+      image: "/logos/tcsxamz_hackathon.webp",
       links: [] as HackathonLink[],
     },
     {

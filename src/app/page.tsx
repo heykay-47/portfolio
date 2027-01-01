@@ -101,6 +101,7 @@ export default function Page() {
                     {education.logoUrl ? (
                       <img
                         src={education.logoUrl}
+                        loading="lazy"
                         alt={education.school}
                         className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                       />

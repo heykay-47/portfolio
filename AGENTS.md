@@ -5,3 +5,4 @@
 - The hook runs only if the checkout you push from contains `.githooks` and `core.hooksPath` is `.githooks`. `pnpm install` sets that value unless one is already set. A pushed commit is checked by its own `pnpm build`, which in older commits runs no linter or tests.
 - Pushing to `main` deploys production. Work on a branch and open a PR. Never run `cf deploy` by hand: it ships files nobody has committed.
 - Test the built pages in `out/`, or import a module and call it. Never test source text. ESLint rejects a test that reads `src/`.
+- Images in `public/` ship as committed, because the static export has no image optimizer. `pnpm build` rejects any image over 100 KB. Shrink the file instead of raising the limit.
