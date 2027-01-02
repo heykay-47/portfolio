@@ -5,7 +5,7 @@ Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://
 # Features
 
 - Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
+- Built using Next.js 16, React, Typescript, Shadcn/UI, TailwindCSS, Motion, Magic UI
 - Responsive for different devices
 - Static export served from Cloudflare Workers Static Assets (free tier)
 
@@ -53,4 +53,4 @@ Outside the repository, the `krithik.dev` zone holds a proxied `www` record serv
 
 # License
 
-Licensed under the [MIT license](https://github.com/heykay-47/portfolio/blob/main/LICENSE.md).
+Licensed under the [MIT license](https://github.com/heykay-47/portfolio/blob/main/LICENSE).
