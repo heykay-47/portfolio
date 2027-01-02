@@ -123,10 +123,15 @@ function shows(html, expected) {
   );
 }
 
+const urlsIn = (html) => [...html.matchAll(/ (?:href|src)="([^"]*)"/g)].map(([, url]) => decode(url));
+
 function showsMarkdown(html, markdown) {
   const rendered = renderToStaticMarkup(createElement(Markdown, null, markdown));
-  const urls = [...rendered.matchAll(/ (?:href|src)="([^"]*)"/g)].map(([, url]) => decode(url));
-  return [decode(rendered.replace(TAG, "")), ...urls].every((text) => shows(html, text));
+  const text = normalize(rendered.replace(TAG, ""));
+  const source = collapse(markdown);
+  const showsSource = source !== text && textOf(html).includes(source);
+  const urls = urlsIn(html);
+  return shows(html, text) && !showsSource && urlsIn(rendered).every((url) => urls.includes(url));
 }
 
 test("every DATA field is on the homepage, in its own section if it has one", () => {

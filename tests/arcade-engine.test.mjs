@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { BOSS_HP, createGame, resizeGame, stepGame } from "../src/components/arcade/arcade-engine.ts";
 
 const content = {
-  projects: [{ title: "VouchIt", image: "/projects/vouchit_headerPage.png" }],
+  projects: [{ title: "VouchIt", image: "/projects/vouchit_headerPage.webp" }],
   skills: ["TypeScript"],
   experience: ["Archimedis Digital"],
   education: ["SASTRA"],

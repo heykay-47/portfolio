@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
                     `:not(ImportDeclaration, ImportExpression) > Literal[value=${pathIntoSrc}]`,
                     `TemplateElement[value.raw=${pathIntoSrc}]`,
                     ...['name', 'property.name'].map((callee) => `CallExpression[callee.${callee}=/^(join|resolve|readdir|readdirSync)$/] > Literal[value="src"]`),
+                    'CallExpression[callee.property.name="join"] > MemberExpression > ArrayExpression.object > Literal[value="src"]',
                 ].join(', '),
                 message: 'Do not read source files. Test the built pages in out/ (see tests/site.test.mjs), or import the module and call it.',
             }],
